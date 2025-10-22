@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${song.title} + ' — ' + ${song.artist}">Музыкальная композиция</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+  <link rel="stylesheet" th:href="@{/css/music.css}">
+  <script type="text/javascript" th:src="@{/js/playButton.js}"></script>
+</head>
+<body>
+
+
+<!-- Верхняя панель -->
+<header class="top-bar">
+  <a class="logo" th:href="@{/ponos/main}">
+    <div>ЛОГО</div>
+  </a>
+  <div class="search">
+    <input type="text" placeholder="Поиск...">
+  </div>
+  <div class="profile">
+    <img src="https://via.placeholder.com/40" alt="Аватар">
+    <span>Имя пользователя</span>
+  </div>
+</header>
+
+<!-- Основной контент -->
+<main class="content" th:object="${song}">
+
+  <!-- Блок композиции -->
+  <section class="track-section">
+
+    <!-- Левая часть — обложка -->
+    <div class="track-left">
+      <img th:src="@{${coverUrl} ?: 'https://via.placeholder.com/250x250'}"
+           alt="Обложка трека">
+      <p class="track-description">
+        Это краткое описание музыкальной композиции. Здесь можно рассказать о жанре, настроении или интересных фактах о песне.
+      </p>
+    </div>
+
+    <!-- Правая часть — информация и плеер -->
+    <div class="track-info">
+      <span class="track-title" th:text="*{title}">Название трека</span>
+      <span th:text="'Исполнитель: ' + *{artist}">Исполнитель</span>
+      <span th:text="'Дата выхода: ' + *{releaseDate}">Дата</span>
+      <span th:text="'Длительность: ' + *{duration}">Длительность</span>
+
+      <!-- Кастомный плеер -->
+      <div class="custom-player" th:if="${song.path}">
+        <button id="playPauseBtn">▶</button>
+
+        <div class="progress-container">
+          <input type="range" id="progressBar" value="0" min="0" max="100">
+          <div class="time-display">
+            <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+          </div>
+        </div>
+
+        <audio id="audio" th:src="@{'/' + ${song.path}}" preload="metadata"></audio>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Комментарии -->
+  <section class="comments-section">
+    <h3>Комментарии</h3>
+    <div class="comment-box">
+      <p>Здесь будут отображаться комментарии пользователей...</p>
+    </div>
+    <div class="comment-input">
+      <textarea placeholder="Напишите комментарий..."></textarea>
+      <button>Отправить</button>
+    </div>
+  </section>
+
+</main>
+</main>
+
+</body>
+</html>

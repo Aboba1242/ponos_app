@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница не найдена</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<!-- Верхняя панель -->
+<header class="top-bar">
+    <div class="logo">ЛОГО</div>
+    <div class="search">
+        <input type="text" placeholder="Поиск...">
+    </div>
+
+    <!-- Анонимный пользователь -->
+    <div sec:authorize="!isAuthenticated()">
+        <aside onclick="openLogin()" class="sidebar right">
+            <div class="profile">
+                <img class="pfp" th:src="@{/images/anonym-icon.png}" alt="Аватар">
+                <p class="pfp-text">Войти</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Авторизованный пользователь -->
+    <div sec:authorize="isAuthenticated()">
+        <aside class="sidebar right">
+            <div class="profile">
+                <img class="pfp" th:src="@{'/' + ${user.getPhoto()}}" alt="Аватар">
+                <p class="pfp-text" th:text="${user.getName()}">username</p>
+            </div>
+        </aside>
+    </div>
+</header>
+
+<!-- Основной контент -->
+<main class="content" style="text-align: center; padding: 100px 20px;">
+    <h1 style="font-size: 72px; margin-bottom: 20px; color: #1db954;">404</h1>
+    <h2 style="margin-bottom: 20px;">Страница не найдена</h2>
+    <p style="margin-bottom: 30px;">К сожалению, такой страницы не существует.</p>
+    <a th:href="@{/ponos/main}"
+       style="display: inline-block; padding: 10px 20px; background-color: #1db954; color: white; border-radius: 6px; text-decoration: none; font-weight: bold;">
+        На главную
+    </a>
+</main>
+
+<script th:src="@{/js/modal.js}"></script>
+
+</body>
+</html>

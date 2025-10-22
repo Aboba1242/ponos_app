@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Song</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/songUpload.css}">
+</head>
+<body>
+
+<main class="content">
+    <form th:method="POST" th:action="@{/song/save}" th:object="${song}" enctype="multipart/form-data">
+        <label for="title">Enter title </label>
+        <input type="text" th:field="*{title}" id="title" required/>
+        <br/>
+        <label for="author">Enter author </label>
+        <input type="text" th:field="*{artist}" id="author" required/>
+        <br/>
+        <label for="album">Enter album name </label>
+        <input type="text" th:field="*{album}" id="album" required/>
+        <br/>
+        <label for="genre">Enter genre </label>
+        <input type="text" th:field="*{genre}" id="genre" required/>
+        <br/>
+        <label for="file">Аудиофайл (mp3, wav)</label>
+        <input id="file" type="file" name="file"  accept="audio/*" />
+        <br/>
+
+        <input type="submit" value="Register"/>
+    </form>
+</main>
+
+
+</body>
+</html>

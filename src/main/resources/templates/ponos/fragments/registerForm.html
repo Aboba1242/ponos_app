@@ -1,0 +1,14 @@
+<div th:fragment="registerFormFragment">
+    <form class="content" th:method="POST" th:action="@{/register/accept}" th:object="${user}" enctype="multipart/form-data">
+        <label for="username">Enter login </label>
+        <input type="text" th:field="*{name}" id="username" required/>
+        <br/>
+        <label for="password">Enter password </label>
+        <input type="text" th:field="*{password}" id="password" required/>
+        <br/>
+        <label for="image">Add profile picture </label>
+        <input type="file" name="image" id="image" accept="image/*"/>
+        <br/>
+        <input type="submit" value="Register"/>
+    </form>
+</div>
