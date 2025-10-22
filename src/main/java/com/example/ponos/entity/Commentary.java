@@ -30,4 +30,8 @@ public class Commentary {
     @ManyToOne
     private Song song;
 
+    @PrePersist
+    protected void onCreate() {
+        creationDate = new Date();
+    }
 }

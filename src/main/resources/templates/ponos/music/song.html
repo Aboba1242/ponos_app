@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title th:text="${song.title} + ' — ' + ${song.artist}">Музыкальная композиция</title>
   <link rel="stylesheet" th:href="@{/css/main.css}">
   <link rel="stylesheet" th:href="@{/css/music.css}">
+  <link rel="stylesheet" th:href="@{/css/modal.css}">
+  <script type="text/javascript" th:src="@{/js/modal.js}"></script>
   <script type="text/javascript" th:src="@{/js/playButton.js}"></script>
 </head>
 <body>
@@ -19,10 +21,27 @@
   <div class="search">
     <input type="text" placeholder="Поиск...">
   </div>
-  <div class="profile">
-    <img src="https://via.placeholder.com/40" alt="Аватар">
-    <span>Имя пользователя</span>
+
+  <!-- Для авторизованного пользователя -->
+  <div sec:authorize="isAuthenticated()">
+    <aside class="sidebar right">
+      <div class="profile">
+        <img class="pfp" th:src="@{'/' + ${user.getPhoto()}}" alt="Аватар">
+        <p class="pfp-text" th:text="${user.getName()}">username</p>
+      </div>
+    </aside>
   </div>
+
+  <!-- Для анонимного пользователя -->
+  <div sec:authorize="!isAuthenticated()">
+    <aside onclick="openLogin()" class="sidebar right">
+      <div class="profile">
+        <img class="pfp" th:src="@{/images/anonym-icon.png}" alt="Аватар">
+        <p class="pfp-text">Войти</p>
+      </div>
+    </aside>
+  </div>
+
 </header>
 
 <!-- Основной контент -->
@@ -65,19 +84,62 @@
   </section>
 
   <!-- Комментарии -->
-  <section class="comments-section">
+  <!-- Комментарии -->
+  <section class="comments-section" id="comments" th:object="${song}">
     <h3>Комментарии</h3>
-    <div class="comment-box">
-      <p>Здесь будут отображаться комментарии пользователей...</p>
+
+    <!-- Список комментариев -->
+    <div th:if="${#lists.isEmpty(comments)}">
+      <div class="comment-box">
+        <p>Пока нет комментариев. Будьте первым!</p>
+      </div>
     </div>
-    <div class="comment-input">
-      <textarea placeholder="Напишите комментарий..."></textarea>
-      <button>Отправить</button>
+
+    <div th:each="comment : ${comments}">
+      <div class="comment-box">
+        <div style="display:flex; gap:10px; align-items:center;">
+          <img th:src="@{/${comment.user.photo}}" alt="avatar" style="width:36px;height:36px;border-radius:50%;">
+          <div>
+            <div style="font-weight:bold;" th:text="${comment.user.name}">User</div>
+            <div style="font-size:12px;color:#aaa;" th:text="${#dates.format(comment.creationDate, 'dd.MM.yyyy HH:mm')}">date</div>
+          </div>
+        </div>
+        <p th:text="${comment.content}" style="margin-top:8px;">Комментарий</p>
+      </div>
+    </div>
+
+    <!-- Ошибка при отправке (Flash attribute) -->
+    <div th:if="${commentError}">
+      <p style="color: #ff6b6b;" th:text="${commentError}">Ошибка</p>
+    </div>
+
+    <!-- Форма добавления комментария — видна только авторизованным -->
+    <div sec:authorize="isAuthenticated()">
+      <form th:action="@{/song/{id}/comment(id=${song.id})}" method="post" class="comment-input">
+        <textarea name="content" placeholder="Напишите комментарий..." required></textarea>
+        <button type="submit">Отправить</button>
+      </form>
+    </div>
+
+    <!-- Для анонимов — подсказка -->
+    <div sec:authorize="!isAuthenticated()">
+      <p>Чтобы оставить комментарий, пожалуйста,
+        <button type="button" class="login-link" onclick="openLogin()">Войдите</button>
+        в систему.</p>
     </div>
   </section>
 
 </main>
-</main>
+
+<!-- Модальное окно логина -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeLoginModal()">&times;</span>
+    <h2>Вход</h2>
+    <!-- Форма логина через фрагмент -->
+    <div th:replace="ponos/fragments/loginForm :: loginFormFragment"></div>
+  </div>
+</div>
 
 </body>
 </html>
