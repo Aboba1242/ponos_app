@@ -1,10 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+<main class="content">
+    <h2>Результаты поиска по "<span th:text="${query}"></span>"</h2>
+    <div th:if="${#lists.isEmpty(results)}">
+        <p>Ничего не найдено</p>
+    </div>
+    <div th:each="song : ${results}">
+        <p>
+            <a th:href="@{/song/{id}(id=${song.id})}" th:text="${song.title}"></a> —
+            <span th:text="${song.artist}"></span>
+        </p>
+    </div>
+</main>

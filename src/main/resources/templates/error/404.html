@@ -10,7 +10,7 @@
 
 <!-- Верхняя панель -->
 <header class="top-bar">
-    <div class="logo">ЛОГО</div>
+    <div class="logo" onclick="location.href='/ponos/main'">ЛОГО</div>
     <div class="search">
         <input type="text" placeholder="Поиск...">
     </div>
@@ -29,7 +29,7 @@
     <div sec:authorize="isAuthenticated()">
         <aside class="sidebar right">
             <div class="profile">
-                <img class="pfp" th:src="@{'/' + ${user.getPhoto()}}" alt="Аватар">
+                <img class="pfp" th:src="@{${user.getPhoto()}}" alt="Аватар">
                 <p class="pfp-text" th:text="${user.getName()}">username</p>
             </div>
         </aside>

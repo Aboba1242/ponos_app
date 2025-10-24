@@ -1,10 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
   <meta charset="UTF-8">
-  <title>$Title$</title>
+  <title>Мой профиль</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+  <link rel="stylesheet" th:href="@{/css/profile.css}">
+  <script defer th:src="@{/js/profile.js}"></script>
 </head>
+
 <body>
-$END$
+
+<!-- Верхняя панель как в main.html -->
+<header class="top-bar">
+  <div class="logo" onclick="location.href='/ponos/main'">ЛОГО</div>
+
+  <div class="search">
+    <input type="text" placeholder="Поиск...">
+  </div>
+
+  <div sec:authorize="isAuthenticated()">
+    <aside class="sidebar right">
+      <div class="profile" onclick="location.href='/user/profile'">
+        <img class="pfp"
+             th:src="@{${user.getPhoto}}"
+             alt="avatar">
+        <p class="pfp-text" th:text="${user.username}"></p>
+      </div>
+    </aside>
+  </div>
+</header>
+
+
+<!-- Основная зона -->
+<main class="content">
+
+  <h2 style="margin-bottom: 15px;">Мой профиль</h2>
+
+  <!-- Вкладки -->
+  <div class="tabs">
+    <button class="tab active" onclick="openTab(event, 'tabProfile')">Профиль</button>
+    <button class="tab" onclick="openTab(event, 'tabSecurity')">Настройки безопасности</button>
+    <button class="tab" onclick="openTab(event, 'tabFavorites')">Любимые песни</button>
+    <button class="tab" onclick="openTab(event, 'tabRole')">Смена роли</button>
+  </div>
+
+  <!-- ПРОФИЛЬ -->
+  <div id="tabProfile" class="tab-content active">
+    <div class="profile-wrapper">
+
+      <img class="profile-avatar"
+           th:src="@{${user.getPhoto()}}"
+           alt="avatar">
+
+      <div class="profile-info">
+        <p><b>Логин:</b> <span th:text="${user.name}"></span></p>
+        <p><b>Email:</b> <span th:text="${user.email}"></span></p>
+        <p><b>Статус:</b> <span th:text="${user.role}"></span></p>
+
+        <button class="btn" onclick="toggleEdit()">Редактировать</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- РЕДАКТИРОВАНИЕ -->
+  <form id="editForm" class="edit-form"
+        th:action="@{/register/update}" method="post" enctype="multipart/form-data" style="display:none">
+
+    <label>Сменить логин:</label>
+    <input type="text" name="name" th:value="${user.name}" required>
+
+    <label>Новый email</label>
+    <input type="email" name="email" th:value="${user.email}" required>
+
+    <label>Загрузить новый аватар</label>
+    <input type="file" name="avatar">
+
+    <label>Новый пароль</label>
+    <input type="password" name="newPassword">
+
+    <div class="btn-group">
+      <button type="submit" class="btn">Сохранить</button>
+      <button type="button" class="btn-cancel" onclick="toggleEdit()">Отмена</button>
+    </div>
+  </form>
+
+
+  <!-- БЕЗОПАСНОСТЬ -->
+  <div id="tabSecurity" class="tab-content">
+    <p>Здесь можно изменить пароль, логин и аватар.</p>
+    <button class="btn" onclick="toggleEdit()">Редактировать</button>
+  </div>
+
+  <!-- Вкладка для смены роли -->
+  <div id="tabRole" class="tab-content">
+    <h3>Смена роли пользователя</h3>
+
+    <p>Текущая роль: <span th:text="${user.role}"></span></p>
+
+    <form th:action="@{/user/changeRole}" method="post">
+      <label for="roleSelect">Выберите роль:</label>
+      <select name="role" id="roleSelect">
+        <option value="ROLE_USER" th:selected="${user.role == 'ROLE_USER'}">Пользователь</option>
+        <option value="ROLE_ARTIST" th:selected="${user.role == 'ROLE_ARTIST'}">Исполнитель</option>
+      </select>
+      <button type="submit" class="btn">Сменить роль</button>
+    </form>
+  </div>
+
+
+  <!-- ИЗБРАННОЕ -->
+  <div id="tabFavorites" class="tab-content">
+    <h3 style="margin-bottom: 10px;">Любимые песни</h3>
+
+    <div class="songs-list">
+     <!-- <div class="song-item" th:each="song : ${user.favoriteSongs}">
+        <a th:href="@{/song/{id}(id=${song.id})}"
+           th:text="${song.title}"></a>
+      </div>-->
+    </div>
+  </div>
+
+</main>
+
 </body>
 </html>

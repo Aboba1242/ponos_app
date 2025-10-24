@@ -9,4 +9,5 @@ public interface SongRepository extends JpaRepository<Song,Long> {
 
     Optional<Song> findByTitle(String title);
 
+    Optional<Song> findById(long id);
 }

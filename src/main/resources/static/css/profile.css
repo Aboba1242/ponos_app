@@ -1,0 +1,68 @@
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+    padding: 10px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid var(--border-color);
+}
+
+.tab.active {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.tab:hover {
+    background: var(--hover-color);
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+.tab-content.active {
+    display: block;
+}
+
+.profile-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.profile-avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 3px solid var(--accent-color);
+}
+
+.edit-form input {
+    width: 100%;
+    background: #121214;
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+.btn-group {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-cancel {
+    background-color: #6b6b6b;
+}
+.btn-cancel:hover {
+    background-color: #808080;
+}

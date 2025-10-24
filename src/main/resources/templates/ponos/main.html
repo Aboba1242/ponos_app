@@ -14,14 +14,17 @@
 <header class="top-bar">
     <div class="logo">ЛОГО</div>
     <div class="search">
-        <input type="text" placeholder="Поиск...">
+        <form th:action="@{/search}" method="get">
+            <input type="text" name="query" placeholder="Поиск..." required>
+            <button type="submit">🔍</button>
+        </form>
     </div>
 
     <!-- Для авторизованного пользователя -->
     <div sec:authorize="isAuthenticated()">
         <aside class="sidebar right">
             <div class="profile">
-                <img class="pfp" th:src="@{'/' + ${user.getPhoto()}}" alt="Аватар">
+                <img class="pfp" th:src="@{${user.getPhoto()}}" alt="Аватар">
                 <p class="pfp-text" th:text="${user.getName()}">username</p>
             </div>
         </aside>

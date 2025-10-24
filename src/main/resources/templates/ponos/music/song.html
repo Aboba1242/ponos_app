@@ -26,7 +26,7 @@
     <div sec:authorize="isAuthenticated()">
       <aside class="sidebar right">
         <div class="profile">
-          <img class="pfp" th:src="@{'/' + ${user.getPhoto()}}" alt="Аватар">
+          <img class="pfp" th:src="@{${user.getPhoto()}}" alt="Аватар">
           <p class="pfp-text" th:text="${user.getName()}">username</p>
         </div>
       </aside>
@@ -92,7 +92,6 @@
     </section>
 
     <!-- Комментарии -->
-    <!-- Комментарии -->
     <section class="comments-section" id="comments" th:object="${song}">
       <h3>Комментарии</h3>
 
@@ -106,7 +105,7 @@
       <div th:each="comment : ${comments}">
         <div class="comment-box">
           <div style="display:flex; gap:10px; align-items:center;">
-            <img th:src="@{/${comment.user.photo}}" alt="avatar" style="width:36px;height:36px;border-radius:50%;">
+            <img th:src="@{${comment.user.photo}}" alt="avatar" style="width:36px;height:36px;border-radius:50%;">
             <div>
               <div style="font-weight:bold;" th:text="${comment.user.name}">User</div>
               <div style="font-size:12px;color:#aaa;" th:text="${#dates.format(comment.creationDate, 'dd.MM.yyyy HH:mm')}">date</div>

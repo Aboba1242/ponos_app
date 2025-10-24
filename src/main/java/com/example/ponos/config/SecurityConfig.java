@@ -43,8 +43,13 @@ public class SecurityConfig {
         return http.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth.requestMatchers("/css/**","/js/**","/register/**"
                     ,"/song/**","/uploads/**","/ponos/**","/error/**" ).permitAll()
+                        .requestMatchers("/user/**").authenticated()
                         .anyRequest().permitAll())
-                .formLogin(AbstractAuthenticationFilterConfigurer::permitAll)
+                .formLogin(form -> form
+                        .defaultSuccessUrl("/user/profile", true)
+                        .permitAll()
+                )
+                .logout(logout -> logout.permitAll())
                 .build();
     }
 

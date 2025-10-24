@@ -5,6 +5,7 @@ import com.example.ponos.repository.SongRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -33,4 +34,8 @@ public class SongService {
         return "redirect:/song/upload";
     }
 
+    public List<Song> searchByTitleOrArtist(String query) {
+
+        return null;
+    }
 }
