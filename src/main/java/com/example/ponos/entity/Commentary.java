@@ -17,7 +17,7 @@ import java.util.Date;
 public class Commentary {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
     private String content;
@@ -25,9 +25,11 @@ public class Commentary {
     private Date creationDate;
 
     @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
     @ManyToOne
+    @JoinColumn(name = "song_id", nullable = false)
     private Song song;
 
     @PrePersist
