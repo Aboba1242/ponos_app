@@ -45,4 +45,18 @@ document.addEventListener('DOMContentLoaded', () => {
             audio.currentTime = (progressBar.value / 100) * audio.duration;
         }
     });
+
+    const volumeSlider = document.getElementById('volumeSlider');
+    const volumeIcon = document.getElementById('volumeIcon');
+
+    if (volumeSlider) {
+        volumeSlider.addEventListener('input', () => {
+            audio.volume = volumeSlider.value / 100;
+
+            if (audio.volume === 0) volumeIcon.textContent = '🔈';
+            else if (audio.volume < 0.5) volumeIcon.textContent = '🔉';
+            else volumeIcon.textContent = '🔊';
+        });
+    }
+
 });
