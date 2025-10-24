@@ -2,8 +2,15 @@ package com.example.ponos.controllers.functional;
 
 import com.example.ponos.entity.User;
 import com.example.ponos.service.UserService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -17,8 +24,8 @@ import java.security.Principal;
 @AllArgsConstructor
 public class RegistrationController {
 
-    @Autowired
     private final UserService userService;
+    private final AuthenticationManager authenticationManager;
 
     @GetMapping("/new")
     public String register(Model model) {
@@ -29,27 +36,45 @@ public class RegistrationController {
     @PostMapping("/accept")
     public String register(@ModelAttribute("user") User user,
                            @RequestParam("image") MultipartFile file,
-                           RedirectAttributes redirectAttributes) {
+                           RedirectAttributes redirectAttributes,
+                           HttpServletRequest request) {
 
-        if (!file.isEmpty()){
-            try {
-                String newFileName = userService.getAvatarPathAndSave(file,user);
+        // 1) сохраним raw пароль заранее
+        String rawPassword = user.getPassword();
+
+        try {
+            if (!file.isEmpty()) {
+                String newFileName = userService.getAvatarPathAndSave(file, user);
                 user.setPhoto("uploads/media/" + newFileName);
-
-                userService.addUser(user);
-                return "redirect:/ponos/main";
-            }catch (Exception e){
-                e.printStackTrace();
-                redirectAttributes.addFlashAttribute("message", "Ошибка сохранения файла");
-                return "redirect:/register/new";
+            } else {
+                int number = (int) (Math.random() * 4) + 1;
+                user.setPhoto("/images/" + number + ".jpg");
             }
+
+            // 2) добавляем пользователя (в сервисе пароль кодируется)
+            userService.addUser(user);
+
+            // 3) автоматический логин: используем rawPassword
+            UsernamePasswordAuthenticationToken authToken =
+                    new UsernamePasswordAuthenticationToken(user.getName(), rawPassword);
+
+            Authentication authentication = authenticationManager.authenticate(authToken);
+
+            // 4) сохраняем в контекст и в сессию
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+
+            HttpSession session = request.getSession(true);
+            session.setAttribute(
+                    HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
+                    SecurityContextHolder.getContext()
+            );
+
+            return "redirect:/user/profile";
+        } catch (Exception e) {
+            e.printStackTrace();
+            redirectAttributes.addFlashAttribute("message", "Ошибка регистрации: " + e.getMessage());
+            return "redirect:/register/new";
         }
-
-        int number = (int) (Math.random() * 4) + 1;
-        user.setPhoto("/images/" + number + ".jpg");
-        userService.addUser(user);
-
-        return "redirect:/ponos/main";
     }
 
     @PostMapping("/update")
