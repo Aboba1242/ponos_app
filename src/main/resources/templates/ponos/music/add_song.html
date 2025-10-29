@@ -14,13 +14,10 @@
         <input type="text" th:field="*{title}" id="title" required/>
         <br/>
         <label for="author">Enter author </label>
-        <input type="text" th:field="*{artist}" id="author" required/>
+        <input type="text" name="name" id="author" required/>
         <br/>
         <label for="album">Enter album name </label>
         <input type="text" th:field="*{album}" id="album" required/>
-        <br/>
-        <label for="genre">Enter genre </label>
-        <input type="text" th:field="*{genre}" id="genre" required/>
         <br/>
         <label for="file">Аудиофайл (mp3, wav)</label>
         <input id="file" type="file" name="file"  accept="audio/*" />

@@ -12,6 +12,6 @@ public class StaticResourceConfig implements WebMvcConfigurer {
                 .addResourceLocations("file:uploads/")
                 .setCachePeriod(0)  // отключаем кэширование
                 .resourceChain(true)
-                .addResolver(new org.springframework.web.servlet.resource.PathResourceResolver());;
+                .addResolver(new org.springframework.web.servlet.resource.PathResourceResolver());
     }
 }

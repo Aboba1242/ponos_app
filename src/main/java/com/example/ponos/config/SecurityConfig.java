@@ -49,7 +49,7 @@ public class SecurityConfig {
 
         return http.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth.requestMatchers("/css/**","/js/**","/register/**"
-                    ,"/song/**","/uploads/**","/ponos/**","/error/**" ).permitAll()
+                    ,"/song/**","/uploads/**","/ponos/**","/search/**","/error/**" ).permitAll()
                         .requestMatchers("/user/**").authenticated()
                         .anyRequest().permitAll())
                 .formLogin(form -> form

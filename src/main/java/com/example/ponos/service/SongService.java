@@ -5,8 +5,12 @@ import com.example.ponos.repository.SongRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 @AllArgsConstructor
@@ -36,6 +40,21 @@ public class SongService {
 
     public List<Song> searchByTitleOrArtist(String query) {
 
+        if (query == null || query.isBlank()) {
+            return List.of();
+        }
+        String q = query + "*";
+
+        var byTitle = songRepository.searchByTitle(q);
+        var byArtist = songRepository.searchByArtist(q);
+
+        return Stream.concat(byTitle.stream(), byArtist.stream())
+                .distinct()
+                .toList();
+    }
+
+    private List<Song> getTenRandomSongs(){
         return null;
     }
+
 }

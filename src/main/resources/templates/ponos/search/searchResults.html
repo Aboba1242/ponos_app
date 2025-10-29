@@ -1,3 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты поиска</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/modal.css}">
+    <script type="text/javascript" th:src="@{/js/modal.js}"></script>
+</head>
+<body>
+
+<!-- Верхняя зона -->
+<header class="top-bar">
+    <div class="logo">ЛОГО</div>
+    <div class="search">
+        <form th:action="@{/search}" method="get">
+            <input type="text" name="query" placeholder="Поиск..." required>
+            <button type="submit">🔍</button>
+        </form>
+    </div>
+
+    <!-- Для авторизованного пользователя -->
+    <div sec:authorize="isAuthenticated()">
+        <aside class="sidebar right">
+            <div class="profile">
+                <img class="pfp" th:src="@{${user.getPhoto()}}" alt="Аватар">
+                <p class="pfp-text" th:text="${user.getName()}">username</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Для анонимного пользователя -->
+    <div sec:authorize="!isAuthenticated()">
+        <aside onclick="openLogin()" class="sidebar right">
+            <div class="profile">
+                <img class="pfp" th:src="@{/images/anonym-icon.png}" alt="Аватар">
+                <p class="pfp-text">Войти</p>
+            </div>
+        </aside>
+    </div>
+
+</header>
+
+<!-- Модальное окно логина -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLoginModal()">&times;</span>
+        <h2>Вход</h2>
+        <!-- Форма логина через фрагмент -->
+        <div th:replace="ponos/fragments/loginForm :: loginFormFragment"></div>
+    </div>
+</div>
+
+<!-- Основная область -->
 <main class="content">
     <h2>Результаты поиска по "<span th:text="${query}"></span>"</h2>
     <div th:if="${#lists.isEmpty(results)}">
@@ -6,7 +61,12 @@
     <div th:each="song : ${results}">
         <p>
             <a th:href="@{/song/{id}(id=${song.id})}" th:text="${song.title}"></a> —
-            <span th:text="${song.artist}"></span>
+            <span th:text="${song.artist.getName()}"></span>
         </p>
     </div>
 </main>
+
+
+
+</body>
+</html>

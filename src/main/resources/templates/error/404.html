@@ -8,14 +8,27 @@
 </head>
 <body>
 
-<!-- Верхняя панель -->
+<!-- Верхняя зона -->
 <header class="top-bar">
-    <div class="logo" onclick="location.href='/ponos/main'">ЛОГО</div>
+    <div class="logo">ЛОГО</div>
     <div class="search">
-        <input type="text" placeholder="Поиск...">
+        <form th:action="@{/search}" method="get">
+            <input type="text" name="query" placeholder="Поиск..." required>
+            <button type="submit">🔍</button>
+        </form>
     </div>
 
-    <!-- Анонимный пользователь -->
+    <!-- Для авторизованного пользователя -->
+    <div sec:authorize="isAuthenticated()">
+        <aside class="sidebar right">
+            <div class="profile">
+                <img class="pfp" th:src="@{${user.getPhoto()}}" alt="Аватар">
+                <p class="pfp-text" th:text="${user.getName()}">username</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Для анонимного пользователя -->
     <div sec:authorize="!isAuthenticated()">
         <aside onclick="openLogin()" class="sidebar right">
             <div class="profile">
@@ -25,15 +38,6 @@
         </aside>
     </div>
 
-    <!-- Авторизованный пользователь -->
-    <div sec:authorize="isAuthenticated()">
-        <aside class="sidebar right">
-            <div class="profile">
-                <img class="pfp" th:src="@{${user.getPhoto()}}" alt="Аватар">
-                <p class="pfp-text" th:text="${user.getName()}">username</p>
-            </div>
-        </aside>
-    </div>
 </header>
 
 <!-- Основной контент -->

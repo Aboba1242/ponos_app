@@ -1,7 +1,9 @@
 package com.example.ponos.controllers.main_pages;
 
+import com.example.ponos.entity.Artist;
 import com.example.ponos.entity.Commentary;
 import com.example.ponos.entity.Song;
+import com.example.ponos.service.ArtistService;
 import com.example.ponos.service.CommentService;
 import com.example.ponos.service.SongService;
 import com.example.ponos.service.UserService;
@@ -27,6 +29,7 @@ public class SongController {
 
     private final SongService songService;
     private final UserService userService;
+    private final ArtistService artistService;
     private final CommentService commentService;
 
     private final Path storageFolder = Paths.get("uploads/audio");
@@ -58,6 +61,7 @@ public class SongController {
     @PostMapping("/save")
     public String save(@ModelAttribute("song") Song song,
                        @RequestParam("file") MultipartFile file,
+                       @RequestParam("name") String authorName,
                         RedirectAttributes redirectAttributes) {
 
         if (file == null || file.isEmpty()) {
@@ -86,6 +90,9 @@ public class SongController {
                 Files.copy(in, destinationFile);
                 song.setPath(storageFolder + "\\" + randomName);
             }
+
+            Artist artist = artistService.findByName(authorName);
+            song.setArtist(artist);
 
             // можно сохранить метаданные (title, имя файла) в БД
             songService.save(song);
