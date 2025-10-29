@@ -45,7 +45,7 @@ public class RegistrationController {
         try {
             if (!file.isEmpty()) {
                 String newFileName = userService.getAvatarPathAndSave(file, user);
-                user.setPhoto("uploads/media/" + newFileName);
+                user.setPhoto("/uploads/media/" + newFileName);
             } else {
                 int number = (int) (Math.random() * 4) + 1;
                 user.setPhoto("/images/" + number + ".jpg");
