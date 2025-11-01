@@ -32,7 +32,8 @@ public class SongController {
     private final ArtistService artistService;
     private final CommentService commentService;
 
-    private final Path storageFolder = Paths.get("uploads/audio");
+    private final Path musicFolder = Paths.get("uploads/audio");
+    private final Path imageFolder = Paths.get("uploads/media/song_photos");
 
     @GetMapping("/{id}")
     public String song(Model model, @PathVariable long id, Authentication auth) {
@@ -61,34 +62,28 @@ public class SongController {
     @PostMapping("/save")
     public String save(@ModelAttribute("song") Song song,
                        @RequestParam("file") MultipartFile file,
+                       @RequestParam("image") MultipartFile image,
                        @RequestParam("name") String authorName,
                         RedirectAttributes redirectAttributes) {
 
-        if (file == null || file.isEmpty()) {
-            redirectAttributes.addFlashAttribute("message", "Файл не выбран");
-            return "redirect:/song/upload"; // или куда нужно
-        }
-
         try {
-            // формируем уникальное имя файла с оригинальным расширением
-            String original = file.getOriginalFilename();
-            String ext = "";
-            if (original != null && original.contains(".")) {
-                ext = original.substring(original.lastIndexOf('.'));
-            }
 
-            String randomName = UUID.randomUUID().toString() + ext;
-            Path destinationFile = storageFolder.resolve(randomName).normalize().toAbsolutePath();
 
-            // безопасность: убедиться что путь в пределах папки
-            if (!destinationFile.getParent().equals(storageFolder.toAbsolutePath())) {
-                throw new IllegalStateException("Недопустимый путь сохранения");
-            }
-
-            // сохраняем файл
+            // сохраняем файлы
             try (var in = file.getInputStream()) {
+                String UUID = songService.createUUID(file,musicFolder);
+                Path destinationFile = musicFolder.resolve(UUID)
+                        .normalize().toAbsolutePath();
                 Files.copy(in, destinationFile);
-                song.setPath(storageFolder + "\\" + randomName);
+                song.setPath(musicFolder + "\\" + UUID);
+            }
+
+            try (var in = image.getInputStream()) {
+                String UUID = songService.createUUID(file,imageFolder);
+                Path destinationFile = imageFolder.resolve(UUID)
+                        .normalize().toAbsolutePath();
+                Files.copy(in, destinationFile);
+                song.setPhotoPath(imageFolder + "\\" + UUID);
             }
 
             Artist artist = artistService.findByName(authorName);

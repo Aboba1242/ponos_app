@@ -12,7 +12,7 @@
 <body>
 
 <header class="top-bar">
-    <div class="logo">ЛОГО</div>
+    <div class="logo" onclick="location.href='/ponos/main'">Aboba</div>
     <div class="search">
         <form th:action="@{/search}" method="get">
             <input type="text" name="query" placeholder="Поиск..." required>
@@ -57,7 +57,7 @@
     <div class="cards-container" th:if="${!#lists.isEmpty(results)}">
         <div class="song-card" th:each="song : ${results}">
             <a th:href="@{/song/{id}(id=${song.id})}">
-                <img th:src="@{${song.path}}" alt="Обложка песни" class="song-avatar">
+                <img th:src="@{${song.photoPath}}" alt="Обложка песни" class="song-avatar">
             </a>
             <div class="song-info">
                 <a th:href="@{/song/{id}(id=${song.id})}" class="song-title" th:text="${song.title}">Название</a>

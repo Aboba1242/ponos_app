@@ -20,7 +20,10 @@
         <input type="text" th:field="*{album}" id="album" required/>
         <br/>
         <label for="file">Аудиофайл (mp3, wav)</label>
-        <input id="file" type="file" name="file"  accept="audio/*" />
+        <input id="file" type="file" name="file"  accept="audio/*" required />
+        <br/>
+        <label for="file">Аватар песни</label>
+        <input id="image" type="file" name="image"  accept="image/*" required />
         <br/>
 
         <input type="submit" value="Register"/>

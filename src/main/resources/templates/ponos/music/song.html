@@ -15,11 +15,12 @@
 
   <!-- Верхняя панель -->
   <header class="top-bar">
-    <a class="logo" th:href="@{/ponos/main}">
-      <div>ЛОГО</div>
-    </a>
+    <div class="logo" onclick="location.href='/ponos/main'">Aboba</div>
     <div class="search">
-      <input type="text" placeholder="Поиск...">
+      <form th:action="@{/search}" method="get">
+        <input type="text" name="query" placeholder="Поиск..." required>
+        <button type="submit">🔍</button>
+      </form>
     </div>
 
     <!-- Для авторизованного пользователя -->
@@ -52,7 +53,7 @@
 
       <!-- Левая часть — обложка -->
       <div class="track-left">
-        <img th:src="@{${coverUrl} ?: 'https://via.placeholder.com/250x250'}"
+        <img th:src="@{'/' + ${song.getPhotoPath()}}"
              alt="Обложка трека">
         <p class="track-description">
           Это краткое описание музыкальной композиции. Здесь можно рассказать о жанре, настроении или интересных фактах о песне.

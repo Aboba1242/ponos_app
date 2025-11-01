@@ -34,6 +34,7 @@ public class Song {
     private Date releaseDate;
 
     private String path;
+    private String photoPath;
 
     private String duration;
 
